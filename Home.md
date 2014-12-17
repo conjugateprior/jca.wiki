@@ -1,10 +1,12 @@
 # Installation instructions
 
-These are (prospectively) instructions for version 0.2.1 
+These are instructions for [Release v0.2.1](https://github.com/conjugateprior/jca/releases/tag/v0.2.1).
 
-Installation comes in two parts.  In the first part you install the most recent Java.  Do that by pressing the big red button at <http://java.com> and following the instructions.  The next parts unzip the tools into your local `bin` directory, creating it if necessary, and set your path up.
+Installation comes in two parts.  In the first part you install the most recent Java.  Do that by pressing the big red button at <http://java.com> and following the instructions.  
 
-If you're already a command line kind of person then you probably already have this set up to your liking.  The following instructions are for those who are coming to this cold.
+The next parts unzip the tools into your local `bin` directory, creating it if necessary, and set your path up.
+
+If you're already a command line kind of person then you probably already have the second part arranged to your liking.  The following instructions are for those who are coming to this cold.
 
 ## OSX and Linux
 
