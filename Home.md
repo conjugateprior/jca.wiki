@@ -66,7 +66,7 @@ Open up a *new* terminal window and type
 
 All being well you should get output looking like:
 
-    null
+    Missing either dictionary and category arguments, or pattern argument
     usage: ykconc -pattern <pattern> | -dictionary <file> -category <category>
                   [-locale <locale>] [-encoding <encoding>] [-window <number>]
                   [-output <file>] [-format <format>] [file1 file2 | folder1]
