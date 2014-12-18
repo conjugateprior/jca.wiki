@@ -42,6 +42,11 @@ then you should see something like
 
 The shorter filenames are the actual tools you'll call and they should have their executable bits set (the 'x's).  These correspond to 'user' (you), 'group', and 'global' (everybody).  Clearly the first one is the most important.
 
+If you don't see the executable bits, you'll have to set them, by typing 
+
+    cd ~/bin
+    chmod 755 ykcats ykconc ykwords
+
 ### Set the path 
 
 To be able to call these tools from wherever you're working they your new `bin` folder (full name `/Users/nicole/bin`) needs to be on your shell PATH.  So we first check what your path is currently by typing
