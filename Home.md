@@ -49,7 +49,7 @@ If you don't see the executable bits, you'll have to set them, by typing
 
 ### Set the path 
 
-To be able to call these tools from wherever you're working they your new `bin` folder (full name `/Users/nicole/bin`) needs to be on your shell PATH.  So we first check what your path is currently by typing
+To be able to call these tools from wherever you're working they your new `bin` folder (`/Users/nicole/bin` but also known as `~/bin` ) needs to be on your shell PATH.  So we first check what your path is currently by typing
 
     printenv PATH
 
