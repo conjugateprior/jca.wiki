@@ -1,5 +1,3 @@
-# Installation instructions
-
 These are instructions for [Release v0.2.1](https://github.com/conjugateprior/jca/releases/tag/v0.2.1).
 
 Installation comes in two parts.  In the first part you install the most recent Java.  Do that by pressing the big red button at <http://java.com> and following the instructions.  
