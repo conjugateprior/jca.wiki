@@ -73,4 +73,47 @@ The choice of language is not very important and the country even less so.  In t
 
 A quick note on the files:  We gave the name of a folder full of files.  We could also have named the files individually or added folders from one place and filenames from another.  Either way, the tools will only search for documents one level down.  That is, all the documents have to be directly inside `uk-debate-by-speaker` not inside any of its subfolders.
 
-  
+## How to use `ykconc`
+
+`ykconc` generates concordances, also known as 'keyword in context's.  For example, to see all the words in the `moral` category of our dictionary as they occur, type:
+
+    ykconc -dictionary bara-et-al.ykd -category moral uk-debate-by-speaker 
+
+The output generated starts 
+
+    ---- abs-Mr William Deedes.txt
+    cannot speak authoritatively for the [Church], is really to steer clear
+        confronted with a choice between [humanity] and illegality, and they work
+                of men, diverse in their [religious] outlook and the application of
+    ...
+
+where each token that matches a pattern in the `moral` category is listed with 5 words either side.  This is useful if you want to check whether a pattern really does match words appearing in contexts consistent with the intended meaning of the category. 
+
+The title of the document is marked with a dashed line and the matches are in the order they appear in each document.
+
+### Changing window and format
+
+The window can be changed to, e.g. 10 words either side of the match by adding the argument `-window 10`.  
+
+If you'd prefer to ponder the concordance in a web browser specify an output file and html as the format  
+
+    ykconc -dictionary bara-et-al.ykd -category moral -output moral.html -format html uk-debate-by-speaker
+
+You can view the result on a Mac by typing `open moral.html`, which will launch a browser with the concordance in it.  
+
+Alternatively Latex users might prefer the output in a tabular environment that can be pasted into a document.  To get that, specify the format as `latex`. 
+
+
+### Working without a dictionary
+
+It's not actually necessary to use a category from a dictionary.  If you are simply interested in how your documents use a particular word or phrase you can search for a single pattern, e.g. 
+
+    ykconc -pattern "catholic church" uk-debate-by-speaker 
+
+There seems to be only one speaker who uses this phrase
+
+    ---- yes-Mr David Steel.txt
+     the attitude of the Roman [Catholic Church]. I entirely respect the doctrine
+        in the attitude of the [Catholic Church] to the whole question of
+    that public opinion in the [Catholic Church] is not necessarily behind the
+    ...
