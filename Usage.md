@@ -1,5 +1,3 @@
-# How to use the tools
-
 To see these tools in action we can use a UK House of Commons Debate on legislation to relax the abortion laws from the early 1960s. This was analysed by Bara et al. 2007 who also kindly provided the dictionary we'll use here.  The 'documents' we'll look at are the contributions of the 22 Members of Parliament that spoke in the debate, scraped from the online parliamentary record and concatenated so that we have a file for each speaker.  The documents in a folder called `uk-debate-by-speaker` and the dictionary `bara-et-al.ykd` can be found [here]().  We'll start by doing a dictionary-based content analysis with `ykcats`
 
 ## How to use `ykcats`
@@ -51,3 +49,28 @@ where the category names are anything between `>>` and `<<` and the words undern
 
 Support for the Wordstat format is still rather experimental (I don't have a Wordstat intallation) but Lexicoder and LIWC dictionaries should work. 
 
+### Files, encodings, and locales
+
+You can set the locale and character encoding of the documents by adding extra parameters.  `ykcats -help` will summarise the options 
+
+    usage: ykcats [-encoding <encoding>] [-locale <locale>] [-oldmatching]
+                  [-output <folder>] -dictionary <file> [doc1.txt doc2.txt
+                  folder1]
+     -dictionary <file>     Content analysis dictionary in Yoshikoder
+                            ('.ykd'), Lexicoder ('.lcd'), Wordstat ('.CAT'),
+                            LIWC ('.dic'), or VBPro ('.vbpro') format
+     -encoding <encoding>   Input file character encoding (default: UTF-8)
+     -help                  Show this message, then exit
+     -locale <locale>       Locale for input files (default: en_US)
+     -oldmatching           Use old-style pattern matching
+     -output <folder>       Name for an output folder
+
+The locale is specified in the usual underscore notation as US english, and we now know that the default is 'UTF-8'.  Change those if your documents aren't in english and UTF-8 encoded.  
+
+The most important of these is the character encoding - get that wrong and the output will look like nonsense characters.  
+
+The choice of language is not very important and the country even less so.  In theory these control what we think a word is, but in practice it's either rather obvious (European languages use whitespace to separate words), or too hard to figure out quickly (Chinese, Japanese, Thai...)  If you have documents in a language that does not use whitespace to separate words e.g. Chinese, then you might want to run them through a segmenter first.
+
+A quick note on the files:  We gave the name of a folder full of files.  We could also have named the files individually or added folders from one place and filenames from another.  Either way, the tools will only search for documents one level down.  That is, all the documents have to be directly inside `uk-debate-by-speaker` not inside any of its subfolders.
+
+  
