@@ -1,6 +1,12 @@
-### Interpretation
+Recall the `ykcats` output we saw on the previous page:
 
-The output of `ykcats` is interpreted as follows: 
+    ,incoming.txt,advocacy,legal,medical,moral,procedural,social,WordCount
+    abs-Mr William Deedes.txt,201,36,11,28,14,87,25,1478
+    abs-Sir John Hobson.txt,348,36,22,65,9,144,72,2808
+    no-Mr Kevin McNamara.txt,406,68,38,96,8,125,71,3009
+    ...
+
+This is interpreted as follows: 
 
 In each line, the first column is the number of words that were matched by one or more pattern in any the six content categories of the dictionary.  The following columns list how many tokens were matched to each category.  Thus in the first document 36 + 11 + 28 + 14 + 87 + 25 = 201.  
 
