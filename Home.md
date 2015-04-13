@@ -1,6 +1,6 @@
 # Installation
 
- * [For version 0.2.4](../Installation-for-0.2.4) 
+ * [For version 0.2.4](Installation-for-0.2.4) 
 
 # Quick introduction 
  
