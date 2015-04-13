@@ -1,10 +1,10 @@
-To see these tools in action we can use a UK House of Commons Debate on legislation to relax the abortion laws from the early 1960s. This was analysed by Bara et al. 2007 who also kindly provided the dictionary we'll use here.  The 'documents' we'll look at are the contributions of the 22 Members of Parliament that spoke in the debate, scraped from the online parliamentary record and concatenated so that we have a file for each speaker.  The documents in a folder called `uk-debate-by-speaker` and the dictionary `bara-et-al.ykd` can be found [here]() (well ok not quite yet).  We'll start by doing a dictionary-based content analysis with `ykcats`
+To see these tools in action we can use a UK House of Commons Debate on legislation to relax the abortion laws from the early 1960s. This was analysed by Bara et al. 2007 who also kindly provided the dictionary we'll use here.  The 'documents' we'll look at are the contributions of the 22 Members of Parliament that spoke in the debate, scraped from the online parliamentary record and concatenated so that we have a file for each speaker.  The documents in a folder called `uk-debate-by-speaker` and the dictionary `bara-et-al.ykd` can be found [here]() (well ok not quite yet).  We'll start by doing a dictionary-based content analysis with `jca cat`
 
-## How to use `ykcats`
+## How to use `cat`
 
 To start we'll follow the original paper and apply the dictionary to the documents.  Open a terminal and `cd` to where the documents and data have been unpacked.  Then type
 
-    ykcats -dictionary bara-et-al.ykd uk-debate-by-speaker 
+    jca cat -dictionary bara-et-al.ykd uk-debate-by-speaker 
 
 This will apply the content analysis dictionary to the contents of the folder and push the results to the screen
 
@@ -20,7 +20,7 @@ If you're not sure what to do with this, you should read the page on interpretin
 
 The output we just generated is in csv format which is not so useful on the screen, so we specify an output file `bara.csv`
 
-    ykcats -dictionary bara-et-al.ykd -output bara.csv uk-debate-by-speaker
+    jca cat -dictionary bara-et-al.ykd -output bara.csv uk-debate-by-speaker
 
 We can examine this file either by opening it up in a spreadsheet or loading it into R.  If you're using your own materials you might find it useful know that the output is wherever possible encoded in UTF-8.  This may or may not be your system encoding (if you're running a Mac or a sane Linux it is).  If it isn't you might need to specify it.
 
@@ -53,9 +53,9 @@ Support for the Wordstat format is still rather experimental (I don't have a Wor
 
 You can set the locale and character encoding of the documents by adding extra parameters.  `ykcats -help` will summarise the options 
 
-    usage: ykcats [-encoding <encoding>] [-locale <locale>] [-oldmatching]
-                  [-output <folder>] -dictionary <file> [doc1.txt doc2.txt
-                  folder1]
+    usage: cat [-encoding <encoding>] [-locale <locale>] [-oldmatching]
+               [-output <folder>] -dictionary <file> [doc1.txt doc2.txt
+                folder1]
      -dictionary <file>     Content analysis dictionary in Yoshikoder
                             ('.ykd'), Lexicoder ('.lcd'), Wordstat ('.CAT'),
                             LIWC ('.dic'), or VBPro ('.vbpro') format
@@ -73,11 +73,11 @@ The choice of language is not very important and the country even less so.  In t
 
 A quick note on the files:  We gave the name of a folder full of files.  We could also have named the files individually or added folders from one place and filenames from another.  Either way, the tools will only search for documents one level down.  That is, all the documents have to be directly inside `uk-debate-by-speaker` not inside any of its subfolders.
 
-## How to use `ykconc`
+## How to use `conc`
 
-`ykconc` generates concordances, also known as 'keyword in context's.  For example, to see all the words in the `moral` category of our dictionary as they occur, type:
+`conc` generates concordances, also known as 'keyword in context's.  For example, to see all the words in the `moral` category of our dictionary as they occur, type:
 
-    ykconc -dictionary bara-et-al.ykd -category moral uk-debate-by-speaker 
+    jca conc -dictionary bara-et-al.ykd -category moral uk-debate-by-speaker 
 
 The output generated starts 
 
@@ -97,7 +97,7 @@ The window can be changed to, e.g. 10 words either side of the match by adding t
 
 If you'd prefer to ponder the concordance in a web browser specify an output file and html as the format  
 
-    ykconc -dictionary bara-et-al.ykd -category moral -output moral.html -format html uk-debate-by-speaker
+    jca conc -dictionary bara-et-al.ykd -category moral -output moral.html -format html uk-debate-by-speaker
 
 You can view the result on a Mac by typing `open moral.html`, which will launch a browser with the concordance in it.  
 
@@ -108,7 +108,7 @@ Alternatively Latex users might prefer the output in a tabular environment that 
 
 It's not actually necessary to use a category from a dictionary.  If you are simply interested in how your documents use a particular word or phrase you can search for a single pattern, e.g. 
 
-    ykconc -pattern "catholic church" uk-debate-by-speaker 
+    jca conc -pattern "catholic church" uk-debate-by-speaker 
 
 There seems to be only one speaker who uses this phrase
 
