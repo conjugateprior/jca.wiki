@@ -15,7 +15,7 @@ In the following, I'll assume that when you click on it your browser saves the z
 
 Now open a terminal window (by double clicking on the Terminal application in the `Utilities` folder of your `Applications` - it has an icon like a black rectangle).  Welcome to the command line.  Type 
 
-    ls -l
+    ls
 
 You should see a list of folders in your home directory: Documents, Desktop, and suchlike.  If you also have one called `bin`, then we're done with this step.  If you don't see one called `bin` then type
 
@@ -55,11 +55,11 @@ Now to set the file permissions.  If you type
 
     ls -F
 
-again you should see `jca*`.  That's the executable you'll use.  If there is no star after the name then we need to make it executable.  To do that type
+again you should see `jca*`.  That's the executable you'll use.  If there is no `*` after the name then it's not executable and we need to make it so.  To do that type
 
     chmod 755 jca
 
-To make this file callable from anywhere in the file system, the `bin` directory needs to be on your path.  To see what's currently there type
+To make this file callable from anywhere in the file system, the `bin` directory needs to be on your path.  To see what's currently on your path type
 
     printenv PATH
 
@@ -97,6 +97,3 @@ All being well you should get output looking like:
                            shown)
 
 And you're done.
-
-
-
