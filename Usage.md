@@ -1,4 +1,6 @@
-To see these tools in action we can use a UK House of Commons Debate on legislation to relax the abortion laws from the early 1960s. This was analysed by Bara et al. 2007 who also kindly provided the dictionary we'll use here.  The 'documents' we'll look at are the contributions of the 22 Members of Parliament that spoke in the debate, scraped from the online parliamentary record and concatenated so that we have a file for each speaker.  The documents in a folder called `uk-debate-by-speaker` and the dictionary `bara-et-al.ykd` can be found [here]() (well ok not quite yet).  We'll start by doing a dictionary-based content analysis with `jca cat`
+To see these tools in action we can use a UK House of Commons Debate on legislation to relax the abortion laws from the early 1960s. This was analysed by Bara et al. 2007 who also kindly provided the dictionary we'll use here.  The 'documents' we'll look at are the contributions of the 22 Members of Parliament that spoke in the debate, scraped from the online parliamentary record and concatenated so that we have a file for each speaker.  The documents in a folder called `uk-debate-by-speaker` [here](http://dl.conjugateprior.org/debate-by-speaker.zip) and the dictionary `bara-et-al.ykd` can be found [here](http://dl.conjugateprior.org/bara-et-al-dict.zip).  Download them and unzip them somewhere.
+
+We'll start by doing a dictionary-based content analysis with `jca cat`
 
 ## How to use `cat`
 
