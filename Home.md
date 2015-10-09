@@ -1,23 +1,19 @@
-# Installation
-
- * [For version 0.2.4](Installation-for-0.2.4) 
-
 # Quick introduction 
  
-There are four programs available from the `jca` script  (Replace `jca` with
-`java -jar jca-0.2.4.jar` if you are running on Windows or don't want to set up the shell script).
+There are five programs available from the `jca` script  (Replace `jca` with
+`java -jar jca-0.2.4.jar` if you are running on Windows or don't want to set up the shell).
  
 Here are the applications.  To get quick usage information type 
  `help` where the options and files arguments would be.
 
-If you specify folders in the files argument the files within that folder will be used, but not any files that may be inside subfolders.
+Note: If you specify folders in the files argument the files within that folder will be used, but not any files that may be inside sub-folders.
 
 ## Category counter
 
-    jca cat [options] [files]
+    jca cat -dictionary <dictionaryfile> [options] [files]
 
 Apply a content analysis dictionary to a bunch of files and record the
-result in a CSV file.  You can use Yoshikoder dictionaries, VBPro formatted files, LIWC dictionaries, and some others. 
+result in a CSV file.  For `<dictionaryfile>` you can use Yoshikoder dictionaries, VBPro formatted files, LIWC dictionaries, and some others. 
 
 ## Word counter
 
@@ -29,7 +25,7 @@ Count words and drop the results in LDAC or Matrix Market format into a folder.
 
     jca conc [options] [files]
   
-Construct concordances (Lines of 'keyword in context') for a word, a phrase, or a category from a content analysis dictionary, over a bunch of documents.
+Construct concordances, i.e. lines of 'keywords in context', for a word or phrase, or from a category in a content analysis dictionary.
 
 ## One liner
     
@@ -37,3 +33,8 @@ Construct concordances (Lines of 'keyword in context') for a word, a phrase, or 
 
 Turn folders of documents into Mallet's prefered one-per-line format.  This has three columns.  The first two are the file's old name and the final one is the text in one long line.
 
+## One liner
+    
+    jca desc [files]
+
+Report some simple document statistics on the files.
